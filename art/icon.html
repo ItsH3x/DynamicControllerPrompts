@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 512px; height: 512px; overflow: hidden; background: #0e1117; font-family: 'Inter', sans-serif; }
+  .icon {
+    position: relative; width: 512px; height: 512px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(235, 190, 82, 0.22), transparent 66%),
+      linear-gradient(180deg, #1a202a 0%, #0b0e14 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .icon::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 2px, transparent 2px, transparent 4px);
+    pointer-events: none; z-index: 6;
+  }
+  .frame {
+    position: absolute; inset: 14px;
+    border: 9px solid #dca946; border-radius: 20px;
+    box-shadow: inset 0 0 0 5px #0c0f14;
+    z-index: 5; pointer-events: none;
+  }
+  .grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: repeat(2, 198px); grid-template-rows: repeat(2, 198px);
+    gap: 20px;
+  }
+  .cell {
+    background: rgba(11, 14, 21, 0.80);
+    border: 3px solid rgba(220, 169, 70, 0.36);
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.06), 0 8px 18px rgba(0,0,0,0.55);
+  }
+  .key {
+    width: 126px; height: 126px; border-radius: 22px;
+    background: linear-gradient(180deg, #516880, #232e3b);
+    border: 6px solid #a8c7df;
+    box-shadow: 0 11px 0 #090c10, inset 0 3px 3px rgba(255,255,255,0.30);
+    color: #ffffff; font-weight: 900; font-size: 72px;
+    display: flex; align-items: center; justify-content: center;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.55);
+  }
+  .btn {
+    width: 132px; height: 132px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 11px 0 #080a0e, inset 0 3px 4px rgba(255,255,255,0.30);
+    color: #fff; font-weight: 900; font-size: 76px;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.70);
+  }
+  .ps   { background: linear-gradient(180deg, #2b3545, #141923); border: 6px solid #6b7f9c; }
+  .xby  { background: linear-gradient(180deg, #f5c918, #a87e00); border: 6px solid #ffeb8a; }
+  .nina { background: linear-gradient(180deg, #e8443a, #961b14); border: 6px solid #ff9990; }
+
+  .hub {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 54px; height: 54px;
+    background: linear-gradient(135deg, #fff5c8, #e6b446 48%, #a66a16);
+    border: 5px solid #0c0f14;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.85);
+    z-index: 4;
+  }
+</style>
+</head>
+<body>
+<div class="icon">
+  <div class="frame"></div>
+  <div class="grid">
+    <div class="cell"><div class="key">W</div></div>
+    <div class="cell"><div class="btn ps"><svg width="74" height="74" viewBox="0 0 20 20" fill="none"><polygon points="10,2.5 17.5,16 2.5,16" stroke="#39e09b" stroke-width="2.4" stroke-linejoin="round"/></svg></div></div>
+    <div class="cell"><div class="btn xby">Y</div></div>
+    <div class="cell"><div class="btn nina">A</div></div>
+    <div class="hub"></div>
+  </div>
+</div>
+</body>
+</html>

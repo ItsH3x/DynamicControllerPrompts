@@ -1,0 +1,20 @@
+Third-Party Credits — Dynamic Controller Prompts
+
+All code and vector artwork in this package were authored by ItsH3x and are released under the MIT License.
+
+The package icon (package/icon.png), banner (package/banner.png), and screenshot caption bars (package/screenshots/*.png) were rendered from original HTML/CSS/SVG using the following open-source fonts under the SIL Open Font License 1.1 (OFL-1.1):
+
+- Cinzel
+  Author: Natanael Gama (NDISCOVER)
+  Source: https://fonts.google.com/specimen/Cinzel
+  License: SIL Open Font License 1.1 (https://openfontlicense.org/)
+
+- Press Start 2P
+  Author: CodeMan38 (Cody "CodeMan38" Boisclair)
+  Source: https://fonts.google.com/specimen/Press+Start+2P
+  License: SIL Open Font License 1.1 (https://openfontlicense.org/)
+
+- Inter
+  Author: Rasmus Andersson
+  Source: https://fonts.google.com/specimen/Inter
+  License: SIL Open Font License 1.1 (https://openfontlicense.org/)

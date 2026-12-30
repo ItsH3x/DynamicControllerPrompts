@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>TriforgeDynamicControls</AssemblyName>
+    <RootNamespace>TriforgeDynamicControls</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+
+    <!--
+      Path to the Triforge installation folder containing Triforge.Api.dll.
+      Auto-detects the user Flatpak installation on Linux; override with -p:TriforgeLibDir=/path/to/triforge
+    -->
+    <TriforgeLibDir Condition="'$(TriforgeLibDir)' == '' and '$(HOME)' != ''">$(HOME)/.local/share/flatpak/app/io.github.lejiww.triforge/current/active/files/lib/triforge</TriforgeLibDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Triforge.Api">
+      <HintPath>$(TriforgeLibDir)/Triforge.Api.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(TriforgeLibDir)/MonoGame.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Triforge.Api.Game" Alias="Game" />
+  </ItemGroup>
+</Project>
