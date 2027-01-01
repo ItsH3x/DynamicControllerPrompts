@@ -44,6 +44,7 @@ public sealed class DynamicStartButtons
 
     private Func<byte> _getMainMod;
     private Func<byte> _getMapState;
+    private Func<byte> _getSubMod;
     private Func<byte[]> _getGRam;
     private Action<byte> _setNmiSub;
     private Action<byte> _setUpdateCgram;
@@ -67,7 +68,8 @@ public sealed class DynamicStartButtons
             return;
         }
 
-        if (_getMainMod() != 0x0E)
+        // Module 0x0E also runs the world, flute and dungeon maps; the item menu is its submodule 1.
+        if (_getMainMod() != 0x0E || _getSubMod() != 1)
         {
             RestoreDynamicPalettes();
             return;
@@ -214,7 +216,7 @@ public sealed class DynamicStartButtons
             catch { }
         }
 
-        if (_getMainMod() == 0x0E)
+        if (_getMainMod() == 0x0E && _getSubMod() == 1)
         {
             if (_hudDrawAbilityBoxMethod != null)
             {
@@ -609,6 +611,7 @@ public sealed class DynamicStartButtons
 
         _getMainMod     = MakeByteGetter(ramType, "main_module_index");
         _getMapState    = MakeByteGetter(ramType, "overworld_map_state");
+        _getSubMod      = MakeByteGetter(ramType, "submodule_index");
         _setNmiSub      = MakeByteSetter(ramType, "nmi_subroutine_index");
         _setUpdateCgram = MakeByteSetter(ramType, "flag_update_cgram_in_nmi");
 
